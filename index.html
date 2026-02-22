@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="이호준 - ML / MLOps 엔지니어">
+    <title>이호준 | ML / MLOps 엔지니어</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Intersection Observer animation */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        /* Hover effect for cards */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Active navigation link */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #2563EB;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#home" class="text-2xl font-bold text-blue-600">이호준</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-600">소개</a>
+                    <a href="#experience" class="nav-link text-gray-700 hover:text-blue-600">경력</a>
+                    <a href="#portfolio" class="nav-link text-gray-700 hover:text-blue-600">포트폴리오</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600">연락처</a>
+                </div>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-blue-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+                <a href="#about" class="block text-gray-700 hover:text-blue-600 py-2">소개</a>
+                <a href="#experience" class="block text-gray-700 hover:text-blue-600 py-2">경력</a>
+                <a href="#portfolio" class="block text-gray-700 hover:text-blue-600 py-2">포트폴리오</a>
+                <a href="#contact" class="block text-gray-700 hover:text-blue-600 py-2">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen bg-gradient-to-br from-blue-50 to-white flex items-center justify-center px-4">
+            <div class="max-w-4xl mx-auto text-center section-hidden">
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 fade-in-up">
+                    이호준
+                </h1>
+                <p class="text-2xl md:text-3xl text-blue-600 font-semibold mb-4 fade-in-up">
+                    ML / MLOps 엔지니어
+                </p>
+                <p class="text-lg text-gray-600 mb-8 fade-in-up">
+                    비즈니스 문제를 정의하고 MLOps 체계를 구축하여,<br>모델의 가치를 실질적인 성장으로 가속하는 엔지니어입니다.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up">
+                    <a href="#contact" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        연락처
+                    </a>
+                    <a href="#portfolio" class="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
+                        포트폴리오
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 bg-white">
+            <div class="max-w-4xl mx-auto section-hidden">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">소개</h2>
+                <div class="w-16 h-1 bg-blue-600 mb-8"></div>
+                <div class="text-gray-600 text-lg leading-relaxed space-y-4">
+                    <p>
+                        안녕하세요, ML 엔지니어 이호준입니다.
+                    </p>
+                    <p>
+                        저는 추천·CRM·시계열 모델링부터 데이터 파이프라인, 학습·배포·추론 자동화까지 ML 전 주기를 엔드투엔드로 구축해왔습니다.
+                        비즈니스 문제를 정의하고 MLOps 체계를 구축하여, 모델의 가치를 실질적인 성장으로 가속시키는 데 집중하고 있습니다.
+                    </p>
+                    <p>
+                        AWS 환경에서 데이터 파이프라인 및 Data Lake 구축, Kubernetes 환경에서 Airflow·Jenkins·ArgoCD 기반 자동 학습·배포 파이프라인 구축,
+                        전처리–후보군 생성–후처리까지 이어지는 모듈형 추론 파이프라인 구현 등의 경험을 통해
+                        데이터 기반의 지능형 시스템으로 더 나은 사용자 경험을 만드는 데 열정을 가지고 있습니다.
+                    </p>
+                </div>
+
+                <!-- Skills/Tech Stack -->
+                <div class="mt-12">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">기술 스택</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">Python</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">Recommendation System</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">MLOps</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">SQL</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">PySpark</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">AWS</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">Kubernetes</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">TensorFlow</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">PyTorch</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">Airflow</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 px-4 bg-white">
+            <div class="max-w-4xl mx-auto section-hidden">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">경력</h2>
+                <div class="w-16 h-1 bg-blue-600 mb-12"></div>
+
+                <!-- Experience Timeline -->
+                <div class="space-y-12">
+                    <!-- Z.AI Experience -->
+                    <div class="border-l-4 border-blue-600 pl-8 pb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">Z.AI (Blux)</h3>
+                        <p class="text-blue-600 font-semibold text-lg mb-2">ML Engineer - 추천시스템, CRM</p>
+                        <p class="text-gray-600 mb-4">2023. 02. ~ 2025. 10. (2년 9개월)</p>
+                        <div class="text-gray-600 space-y-2">
+                            <p>• 추천 시스템 ML 파이프라인 구축으로 모델 학습·검증·배포 전 과정 엔드투엔드 자동화</p>
+                            <p>• AWS Serverless 데이터 파이프라인 & Data Lake 구축으로 운영 효율 및 확장성 개선</p>
+                            <p>• Kubernetes 환경에서 Airflow·Jenkins·ArgoCD 기반 자동 학습·배포 파이프라인 구축</p>
+                            <p>• TensorFlow Serving 최적화로 서빙 메모리 40~50% 절감 및 추론 성능 향상</p>
+                            <p>• A/B 테스트를 통한 추천 모델 고도화로 최대 5% 매출 개선</p>
+                            <p>• CRM 오디언스 모델 개발으로 Positive < 1%의 클래스 불균형 환경에서 PR-AUC 0.3+, Recall 0.6 확보</p>
+                        </div>
+                    </div>
+
+                    <!-- Omnioers Experience -->
+                    <div class="border-l-4 border-blue-600 pl-8 pb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">옴니어스(주)</h3>
+                        <p class="text-blue-600 font-semibold text-lg mb-2">ML Engineer - 수요 예측, 판매 순위 예측, 시계열 예측</p>
+                        <p class="text-gray-600 mb-4">2021. 08. ~ 2022. 12. (1년 5개월)</p>
+                        <div class="text-gray-600 space-y-2">
+                            <p>• PySpark 기반 대규모 SNS 패션 트렌드 추출 파이프라인 개발</p>
+                            <p>• 패션 트렌드 예측 모델 개발 (1,000개+ 타임시리즈, SMAPE 20~30% 성능 확보)</p>
+                            <p>• 패션 플랫폼 판매량·순위 예측 모델 개발 및 배포 (Rank Correlation 0.5 → 0.9 향상)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Section -->
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-8">교육</h3>
+
+                    <div class="space-y-6">
+                        <!-- Graduate School -->
+                        <div class="bg-white rounded-lg p-6 card-hover">
+                            <h4 class="text-xl font-bold text-gray-900 mb-2">중앙대학교 일반대학원</h4>
+                            <p class="text-gray-600 text-sm mb-1">석사(대학원) | 전자전기컴퓨터공학부</p>
+                            <p class="text-gray-500 text-sm">2019. 03. ~ 2021. 02.</p>
+                        </div>
+
+                        <!-- Undergraduate -->
+                        <div class="bg-white rounded-lg p-6 card-hover">
+                            <h4 class="text-xl font-bold text-gray-900 mb-2">중앙대학교</h4>
+                            <p class="text-gray-600 text-sm mb-1">학사(대학교) | 전자전기공학부</p>
+                            <p class="text-gray-500 text-sm">2013. 03. ~ 2019. 02.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-20 px-4 bg-gray-50">
+            <div class="max-w-4xl mx-auto section-hidden">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">포트폴리오</h2>
+                <div class="w-16 h-1 bg-blue-600 mb-8"></div>
+                <p class="text-gray-600 text-lg mb-12">
+                    개인 프로젝트와 경험 사항들을 소개하고 있습니다. 프로젝트 목록은 계속 업데이트되고 있습니다.
+                </p>
+
+                <!-- Portfolio Grid with Projects -->
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- CRM 오디언스 모델 개발 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">CRM 오디언스 모델 개발</h3>
+                        <p class="text-gray-500 text-sm mb-3">Z.AI (Blux) | 2025.04 ~ 2025.07</p>
+                        <p class="text-gray-600 text-sm mb-4">Rule 기반 타겟팅의 정확도 한계를 개선하기 위해 ML 기반 자동 타겟팅 체계 구축. Positive Rate 1% 미만의 극심한 클래스 불균형 환경에서 PR-AUC 0.3+, Recall 0.6 이상 확보</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">Transformer</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">GBDT</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">Airflow</span>
+                        </div>
+                    </div>
+
+                    <!-- 데이터 파이프라인 및 데이터 레이크 구축 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">데이터 파이프라인 & 데이터 레이크</h3>
+                        <p class="text-gray-500 text-sm mb-3">Z.AI (Blux) | 2023.02 ~ 2025.01</p>
+                        <p class="text-gray-600 text-sm mb-4">AWS Serverless 기반 ELT 파이프라인으로 운영 효율 확보. 상품 데이터 저장량 수십 TB → 수백 GB 축소, 피처 주입 속도 8배 개선</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">AWS</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">Parquet</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">Iceberg</span>
+                        </div>
+                    </div>
+
+                    <!-- 추천 모델 자동화 학습 파이프라인 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">추천 모델 자동화 학습 파이프라인</h3>
+                        <p class="text-gray-500 text-sm mb-3">Z.AI (Blux) | 2023.02 ~ 2025.01</p>
+                        <p class="text-gray-600 text-sm mb-4">학습·검증·배포 자동화로 ML 개입 최소화. 학습 파이프라인 생성 시간 1~2시간 → 3분으로 단축</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">MLflow</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">Airflow</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">Jenkins</span>
+                        </div>
+                    </div>
+
+                    <!-- 추론 파이프라인 개발 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">추론 파이프라인 개발</h3>
+                        <p class="text-gray-500 text-sm mb-3">Z.AI (Blux) | 2023.02 ~ 2025.01</p>
+                        <p class="text-gray-600 text-sm mb-4">모듈형 추론 파이프라인 도입으로 재사용성 개선. 서빙 메모리 50~60% 절감, 인스턴스 운영 비용 40~50% 절감</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">TensorFlow Serving</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">Lazy Loading</span>
+                        </div>
+                    </div>
+
+                    <!-- N사 패션 플랫폼 추천시스템 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">N사 패션 플랫폼 추천시스템</h3>
+                        <p class="text-gray-500 text-sm mb-3">Z.AI (Blux) | 2024.05 ~ 2024.09</p>
+                        <p class="text-gray-600 text-sm mb-4">홈·상세·장바구니 페이지별 맞춤형 추천 시스템 구축. 전체 매출 약 5% 증가, 사용자당 평균 탐색 인플루언서 1.2 → 1.9명 확대</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">개인화 추천</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">A/B Test</span>
+                        </div>
+                    </div>
+
+                    <!-- SNS 패션 트렌드 분석 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">SNS 패션 트렌드 분석</h3>
+                        <p class="text-gray-500 text-sm mb-3">옴니어스 | 2021.08 ~ 2022.09</p>
+                        <p class="text-gray-600 text-sm mb-4">SNS 데이터 기반 패션 트렌드 추출 및 예측. 1,000개 이상의 트렌드 타임시리즈를 대상으로 SMAPE 20~30% 수준의 예측 성능 달성</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">PySpark</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded text-xs font-semibold">시계열 분석</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 bg-white">
+            <div class="max-w-4xl mx-auto section-hidden">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">연락처</h2>
+                <div class="w-16 h-1 bg-blue-600 mb-8"></div>
+                <p class="text-gray-600 text-lg mb-12">
+                    프로젝트나 협업에 관심이 있으신가요? 언제든지 연락 주세요!
+                </p>
+
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <!-- Email -->
+                    <div class="flex items-center space-x-4 card-hover p-6 bg-gray-50 rounded-lg cursor-pointer" id="email-item" title="클릭하여 이메일 주소 복사">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                        </svg>
+                        <div>
+                            <p class="text-sm text-gray-500">이메일</p>
+                            <p class="text-lg font-semibold text-gray-900">ghwns1878@naver.com</p>
+                            <p class="text-xs text-gray-500 mt-1">클릭하여 복사</p>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/%ED%98%B8%EC%A4%80-%EC%9D%B4-310796188/" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 card-hover p-6 bg-gray-50 rounded-lg hover:bg-blue-50">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M16.338 16.338H13.67V12.16c0-.995-.017-2.553-1.553-2.553-1.554 0-1.792 1.216-1.792 2.469v3.262H8.556V7.5h2.56v1.310h.035c.358-.678 1.231-1.39 2.537-1.39 2.713 0 3.214 1.785 3.214 4.11v4.758zM4.446 6.169c-.822 0-1.48-.66-1.48-1.48s.658-1.48 1.48-1.48c.82 0 1.48.66 1.48 1.48s-.66 1.48-1.48 1.48zm1.24 9.993H3.207V7.5h2.48v8.662zM17.893 0H2.105A2.1 2.1 0 000 2.105v15.79A2.1 2.1 0 002.105 20h15.788A2.099 2.099 0 0020 17.895V2.105A2.1 2.1 0 0017.893 0z"></path>
+                        </svg>
+                        <div>
+                            <p class="text-sm text-gray-500">LinkedIn</p>
+                            <p class="text-lg font-semibold text-gray-900">LinkedIn 프로필 방문</p>
+                            <p class="text-xs text-gray-500 mt-1">새 탭에서 열기</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Toast Notification -->
+                <div id="toast" class="fixed bottom-4 right-4 bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none">
+                    이메일 주소가 복사되었습니다!
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="mb-2">© 2024 이호준. All rights reserved.</p>
+            <p class="text-sm">Made with care and built with modern web technologies.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for section animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('section-hidden');
+                    entry.target.classList.add('section-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        // Observe all section content divs with section-hidden class
+        document.querySelectorAll('section .section-hidden').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Email copy functionality
+        const emailItem = document.getElementById('email-item');
+        const toast = document.getElementById('toast');
+        const email = 'ghwns1878@naver.com';
+
+        emailItem.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(email);
+
+                // Show toast
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+
+                // Hide toast after 2 seconds
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy email:', err);
+            }
+        });
+
+        // Animate hero section on page load
+        window.addEventListener('load', () => {
+            const heroSection = document.querySelector('#home .section-hidden');
+            if (heroSection) {
+                heroSection.classList.remove('section-hidden');
+                heroSection.classList.add('section-visible');
+            }
+        });
+    </script>
+</body>
+</html>
